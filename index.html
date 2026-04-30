@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Weather Forecast App</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-sA+e2tt/ppX37FogQxF5fuybT4suzE5o2U0FILaNf3Q=" crossorigin="" />
     <link rel="icon" href="https://openweathermap.org/img/wn/04d@2x.png" type="image/x-icon">
 </head>
 <body>
@@ -15,6 +17,15 @@
             <button id="search-button">Search</button>
         </div>
 
+        <div class="search-actions">
+            <button id="location-button" class="location-button" type="button">Use Current Location</button>
+        </div>
+
+        <div class="toggle-group">
+            <span>Temperature unit:</span>
+            <button id="unit-toggle" class="unit-toggle" type="button">Show °F</button>
+        </div>
+
         <div id="weather-display" class="weather-display hidden">
             <h2 id="location-name"></h2>
             <div class="icon-temp">
@@ -22,22 +33,36 @@
                 <span id="temperature"></span>
             </div>
             <p id="description"></p>
+            <p id="local-time" class="local-time"></p>
             <div class="details">
                 <p>Humidity: <span id="humidity"></span></p>
                 <p>Wind Speed: <span id="wind-speed"></span></p>
             </div>
+            <div class="details secondary-details">
+                <p>Feels like: <span id="feels-like"></span></p>
+                <p>Pressure: <span id="pressure"></span></p>
+            </div>
+            <div class="details secondary-details">
+                <p>Sunrise: <span id="sunrise"></span></p>
+                <p>Sunset: <span id="sunset"></span></p>
+            </div>
             <p id="error-message" class="error-message"></p>
         </div>
 
+        <div id="map" class="map hidden"></div>
+        <div id="forecast-container" class="forecast-container hidden"></div>
+        <div id="history-section" class="history-section hidden">
+            <h3>Recent searches</h3>
+            <ul id="history-list" class="history-list"></ul>
+        </div>
         <div id="loading-spinner" class="spinner hidden"></div>
         <p id="initial-message" class="initial-message">Enter a city to see the weather forecast.</p>
 
     </div>
 
-     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjGwXDLENh5kNDzbuQQeFzB0roqHkQ="
         crossorigin=""></script>
-        
-        <script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
